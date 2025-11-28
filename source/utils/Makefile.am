@@ -47,7 +47,7 @@ if ONEWIFI_DML_SUPPORT
 AM_LDFLAGS += -L$(top_builddir)/../CcspCommonLibrary/lib
 AM_LDFLAGS += -lccsp_common
 endif
-AM_LDFLAGS += -lrdk_wifihal
+AM_LDFLAGS += -lonewifi_hal_adapter
 
 AM_CPPFLAGS = -Wall -Werror
 ACLOCAL_AMFLAGS = -I m4
@@ -75,7 +75,7 @@ if ONEWIFI_DML_SUPPORT
 libwifi_utils_la_LDFLAGS += -lccsp_common
 libwifi_utils_la_LDFLAGS += -lsyscfg -lprint_uptime
 endif
-libwifi_utils_la_LDFLAGS += -lrdk_wifihal
+libwifi_utils_la_LDFLAGS += -lonewifi_hal_adapter
 
 if !HAL_IPC
 libwifi_utils_la_LDFLAGS += -lhal_wifi

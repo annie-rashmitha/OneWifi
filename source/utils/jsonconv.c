@@ -127,14 +127,14 @@ static char *format_string(const char *input)
     output[output_length] = '\0';
     return output;
 }
-
+/*
 int msgpack_pack_str_with_body(msgpack_packer* pk, const void* b, size_t l)
  {
      int ret = msgpack_pack_str(pk, l);
      if (ret != 0) { return ret; }
      return msgpack_pack_str_body(pk, b, l);
  }
-
+*/
 /*
  * Pack cJSON object.
  * return 0 success, others failed

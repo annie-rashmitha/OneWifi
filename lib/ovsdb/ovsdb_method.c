@@ -595,7 +595,7 @@ json_t *onewifi_ovsdb_row_filtout_argv(json_t * row, int argc, char ** argv)
     }
 
     /* iterate through all keys in given json and remove unwanted */
-    json_object_foreach_safe(row, next, key, value)
+    json_object_foreach(row, key, value)
     {
         if (is_inarray(key, argc, argv))
         {

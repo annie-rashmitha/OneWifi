@@ -23,9 +23,9 @@
 
 void start_dml()
 {
+	/*
     wifi_mgr_t *wifi_mgr = (wifi_mgr_t *) get_wifimgr_obj();
 
-    /* pthread_create for DML functionality */
     start_dml_main(&wifi_mgr->wifidml.ssp);
 
     wifi_util_info_print(WIFI_MGR,"%s: waiting for DML init\n", __func__);
@@ -38,7 +38,8 @@ void start_dml()
 
     pthread_mutex_unlock(&wifi_mgr->lock);
     pthread_cond_destroy(&wifi_mgr->wifidml.dml_init_status.cv);
-    wifi_util_info_print(WIFI_MGR,"%s: DML init complete\n", __func__);
+    */
+    wifi_util_error_print(WIFI_MGR,"%s: DML init bypassed and completed\n", __func__);
 }
 
 void set_dml_init_status(bool status)

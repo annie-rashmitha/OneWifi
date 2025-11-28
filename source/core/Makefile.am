@@ -53,7 +53,7 @@ if ONEWIFI_DML_SUPPORT
 AM_LDFLAGS += -L$(top_builddir)/../CcspCommonLibrary/lib
 AM_LDFLAGS += -lccsp_common
 endif
-AM_LDFLAGS += -lrdk_wifihal
+AM_LDFLAGS += -lonewifi_hal_adapter
 
 AM_CPPFLAGS = -Wall -Werror
 
@@ -186,7 +186,7 @@ if ONEWIFI_DML_SUPPORT
 OneWifi_LDFLAGS += -lccsp_common
 OneWifi_LDFLAGS += -lutapi -lsyscfg -lprint_uptime
 endif
-OneWifi_LDFLAGS += -lrdk_wifihal
+OneWifi_LDFLAGS += -lonewifi_hal_adapter
 if ONEWIFI_AVRO_SUPPORT
 OneWifi_LDFLAGS += -lavro
 endif
@@ -196,7 +196,6 @@ OneWifi_CPPFLAGS += -I${PKG_CONFIG_SYSROOT_DIR}${includedir}/rdk-wifi-libhostap/
 AM_CFLAGS += -DCONFIG_WPS -DCONFIG_IEEE80211R_AP -DCONFIG_IEEE80211R -DCONFIG_ETH_P_OUI -DCONFIG_IEEE80211W
 AM_CFLAGS += -DEAP_SERVER_FAST
 
-OneWifi_LDFLAGS += -lhostap
 OneWifi_LDFLAGS += -lnl-idiag-3
 OneWifi_LDFLAGS += -lnl-3
 OneWifi_LDFLAGS += -lnl-genl-3

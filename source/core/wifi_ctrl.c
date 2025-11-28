@@ -762,6 +762,7 @@ void start_extender_vaps(void)
 
 void start_gateway_vaps()
 {
+    wifi_util_error_print(WIFI_CTRL, "%s:%d \n", __func__, __LINE__);
     vap_svc_t *priv_svc, *pub_svc, *mesh_gw_svc;
     unsigned int value;
     wifi_ctrl_t *ctrl;
@@ -772,8 +773,15 @@ void start_gateway_vaps()
     mesh_gw_svc = get_svc_by_type(ctrl, vap_svc_type_mesh_gw);
 
     // start private
-    priv_svc->start_fn(priv_svc, WIFI_ALL_RADIO_INDICES, NULL);
 
+    system("rm -rf /nvram/hostapd_radio0.conf");
+    system("rm -rf /nvram/hostapd_radio1.conf");
+    priv_svc->start_fn(priv_svc, WIFI_ALL_RADIO_INDICES, NULL);
+    mesh_gw_svc->start_fn(mesh_gw_svc, WIFI_ALL_RADIO_INDICES, NULL);
+    wifi_util_error_print(WIFI_CTRL, "%s:%d \n", __func__, __LINE__);
+    start_hostapd_for_radio();
+    wifi_util_error_print(WIFI_CTRL, "%s:%d \n", __func__, __LINE__);
+#if 0
     // start mesh gateway if mesh is enabled
     value = get_wifi_mesh_vap_enable_status();
     if (value == true) {
@@ -806,6 +814,7 @@ void start_gateway_vaps()
         wifi_util_info_print(WIFI_CTRL, "%s:%d start mesh sta\n",__func__, __LINE__);
         start_extender_vaps();
     }
+#endif
 }
 
 void stop_gateway_vaps()
@@ -1782,7 +1791,7 @@ int start_wifi_ctrl(wifi_ctrl_t *ctrl)
 #ifdef ONEWIFI_CAC_APP_SUPPORT
     apps_mgr_cac_event(&ctrl->apps_mgr, wifi_event_type_exec, wifi_event_exec_start, NULL, 0);
 #endif
-
+#if 0
     ctrl_queue_timeout_scheduler_tasks(ctrl);
     ctrl->webconfig_state = ctrl_webconfig_state_associated_clients_full_cfg_rsp_pending;
     webconfig_send_full_associate_status(ctrl);
@@ -1799,6 +1808,7 @@ int start_wifi_ctrl(wifi_ctrl_t *ctrl)
     apps_mgr_cac_event(&ctrl->apps_mgr, wifi_event_type_exec, wifi_event_exec_stop, NULL, 0);
 #endif
     wifi_util_info_print(WIFI_CTRL,"%s:%d Exited queue_wifi_ctrl_task.\n",__FUNCTION__,__LINE__);
+#endif
     return RETURN_OK;
 }
 

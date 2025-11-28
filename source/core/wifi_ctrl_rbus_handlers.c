@@ -1978,6 +1978,7 @@ bus_error_t get_sta_attribs(char *name, raw_data_t *p_data, bus_user_data_t *use
     mac_address_t l_bssid = { 0 };
     memset(l_bssid, 0, sizeof(l_bssid));
 
+    return bus_error_success;
     if (name == NULL) {
         wifi_util_error_print(WIFI_CTRL, "%s:%d property name is not found\r\n", __FUNCTION__,
             __LINE__);

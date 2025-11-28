@@ -321,8 +321,8 @@ int cac_event_exec_timeout(wifi_app_t *apps, void *arg)
 
         while (client != NULL) {
             convert_vap_index_to_name(&((wifi_mgr_t *)get_wifimgr_obj())->hal_cap.wifi_prop, client->ap_index, vap_name);
-            wifidb_get_postassoc_ctrl_config(vap_name, &wifidb_postassoc_conf);
-            wifidb_get_preassoc_ctrl_config(vap_name, &wifidb_preassoc_conf);
+           // wifidb_get_postassoc_ctrl_config(vap_name, &wifidb_postassoc_conf);
+           // wifidb_get_preassoc_ctrl_config(vap_name, &wifidb_preassoc_conf);
             radio_index = convert_vap_name_to_radio_array_index(&((wifi_mgr_t *)get_wifimgr_obj())->hal_cap.wifi_prop, vap_name);
             if (radio_index < 0) {
                 client = hash_map_get_next(sta_map, client);
@@ -588,13 +588,13 @@ void cac_mgmt_frame_event(wifi_app_t *app, frame_data_t *msg, int type)
         return;
     }
 
-    ret = wifidb_get_preassoc_ctrl_config(vap_name, &wifidb_preassoc_conf);
+/*    ret = wifidb_get_preassoc_ctrl_config(vap_name, &wifidb_preassoc_conf);
 
     if (ret != RETURN_OK) {
         wifi_util_error_print(WIFI_APPS, "%s:%d config not found for ap index:%d \n", __func__, __LINE__, msg->frame.ap_index);
         return;
     }
-
+*/
     if (strcmp(wifidb_preassoc_conf.rssi_up_threshold, "disabled") == 0) {
         rssi_enabled = false;
         rssi_status = status_ok;
@@ -1028,7 +1028,7 @@ int cac_event_hal_assoc_device(wifi_app_t *apps, void *arg)
         return NL_OK; 
     }
 
-    ret = wifidb_get_postassoc_ctrl_config(vap_name, &wifidb_postassoc_conf);
+/*    ret = wifidb_get_postassoc_ctrl_config(vap_name, &wifidb_postassoc_conf);
 
     if (ret != RETURN_OK) {
         wifi_util_info_print(WIFI_APPS, "%s:%d config not found for ap index:%d \n", __func__, __LINE__, assoc_data->ap_index);
@@ -1043,7 +1043,7 @@ int cac_event_hal_assoc_device(wifi_app_t *apps, void *arg)
     str_tolower(client_mac);
 
     snprintf(temp_str, sizeof(temp_str), "\"%s\" vap index:%d", client_mac, (assoc_data->ap_index + 1));
-
+*/
     cac_print("%s:%d connected %s\n", __func__, __LINE__, temp_str);
 
     sta_map = apps->data.u.cac.sta_map;
@@ -1194,13 +1194,13 @@ int cac_mgmt_frame_hook(int ap_index, wifi_mgmtFrameType_t type)
         return NL_OK; 
     }
 
-    ret = wifidb_get_preassoc_ctrl_config(vap_name, &wifidb_preassoc_conf);
+   /* ret = wifidb_get_preassoc_ctrl_config(vap_name, &wifidb_preassoc_conf);
 
     if (ret != RETURN_OK) {
         wifi_util_info_print(WIFI_APPS, "%s:%d config not found for ap index:%d \n", __func__, __LINE__, ap_index);
         return NL_OK;
     }
-
+*/
     if((type == WIFI_MGMT_FRAME_TYPE_PROBE_REQ) && (strlen (wifidb_preassoc_conf.basic_data_transmit_rates) <= 0) && (strcmp(wifidb_preassoc_conf.basic_data_transmit_rates, "disabled") == 0)) {
         return NL_OK;
     }

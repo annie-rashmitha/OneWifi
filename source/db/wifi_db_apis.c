@@ -191,6 +191,28 @@ static bool dbwritten = false;
 
 void wifidb_init_gas_config_default(wifi_GASConfiguration_t *config);
 
+double cJSON_GetNumberValue(const cJSON *item);
+
+CJSON_PUBLIC(cJSON_bool) cJSON_IsNumber(const cJSON * const item)
+{
+    if (item == NULL)
+    {
+        return false;
+    }
+
+    return (item->type & 0xFF) == cJSON_Number;
+}
+
+CJSON_PUBLIC(double) cJSON_GetNumberValue(const cJSON * const item)
+{
+    if (!cJSON_IsNumber(item))
+    {
+        return (double) NAN;
+    }
+
+    return item->valuedouble;
+}
+
 /************************************************************************************
  ************************************************************************************
   Function    : callback_Wifi_Device_Config
